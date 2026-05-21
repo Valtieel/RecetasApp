@@ -10,10 +10,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.recetasapp.models.Receta
 import com.example.recetasapp.viewmodel.RecetaViewModel
 
 @Composable
-fun RecetaScreen(viewModel: RecetaViewModel = viewModel()) {
+fun RecetaScreen(
+    viewModel: RecetaViewModel = viewModel(),
+    onRecetaClick: (Receta) -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -48,9 +52,11 @@ fun RecetaScreen(viewModel: RecetaViewModel = viewModel()) {
                 LazyColumn{
                     items(viewModel.recetas){
                          receta -> Card(
-                             modifier = Modifier
-                                 .fillMaxWidth()
-                                 .padding(vertical = 8.dp)
+                        onClick = { onRecetaClick(receta) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp)
+
                          ) {
                              Column(modifier = Modifier.padding(16.dp)) {
                                  Text(
